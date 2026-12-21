@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ · Keep it for Blender</title>
+<meta name="description" content="Answers about Keep it, the Blender add-on for scene setups and batch rendering: what it captures, colorways, render engines, Blender versions and performance.">
+<!-- seo -->
+<link rel="canonical" href="https://octavianpuiu-as.github.io/Keep-it-Public/faq.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Keep it for Blender">
+<meta property="og:title" content="FAQ · Keep it for Blender">
+<meta property="og:description" content="Answers about Keep it, the Blender add-on for scene setups and batch rendering: what it captures, colorways, render engines, Blender versions and performance.">
+<meta property="og:url" content="https://octavianpuiu-as.github.io/Keep-it-Public/faq.html">
+<meta property="og:image" content="https://octavianpuiu-as.github.io/Keep-it-Public/assets/media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FAQ · Keep it for Blender">
+<meta name="twitter:description" content="Answers about Keep it, the Blender add-on for scene setups and batch rendering: what it captures, colorways, render engines, Blender versions and performance.">
+<meta name="twitter:image" content="https://octavianpuiu-as.github.io/Keep-it-Public/assets/media/og.jpg">
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/docs.css?v=19">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "What does Keep it do?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep it saves the state of your Blender scene (lights, materials, visibility, world, render settings and more) as a capture you can restore with one click. On top of that, you can store multiple views on a single camera. Then you can see every combination on a contact sheet, edit any image on its own if needed, and batch render them all in one go."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who is it for?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Product visualization and archviz artists, look-dev and lighting artists, and freelancers who show clients more than one setup of the same scene: day and night, colorways, material options, multiple cameras."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What problem does it solve?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No more \"Save As\" copies, duplicated scenes, or switching dozens of settings by hand for each variant. Every setup lives in one .blend file and comes back exactly as you saved it, ready to render."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I try it before buying?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Try it in your browser on a real scene, with no install."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where do I get help or suggest a feature?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Join the Discord server, or message ALALONG STUDIO through Superhive."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between Keep me and Keep it?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Keep me is the lite version for non-commercial use: captures only, limited to 7 categories. Keep it is the full version, with views, batch rendering, the contact sheet and every category, for commercial work."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is it a backup or version-control tool?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. It saves setups and camera angles, not file history. Keep using your normal saves or version control."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I use it in a studio pipeline?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Keep it integrates with Prism Pipeline, so renders are saved as Prism versions (tested on Windows)."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Where are my captures stored?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Captures, views and jobs are saved inside your .blend file, so they travel with it when you share or move the file."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it change my geometry?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Keep it never edits mesh, curve or geometry data. It only switches the settings it captured."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I capture only part of the scene?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, in two ways. A capture can store only the categories you choose, such as lights only or materials only. And Scope limits it to selected objects, a list of objects or specific collections."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I make colorways?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Colorways let you render the same scene in several material colours from one job."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I tweak one image without changing the others?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. From the contact sheet you can edit any single image on its own, without touching the saved capture or the other images."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I batch render all my variants at once?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. A render job pairs captures with views and renders every combination, then builds a contact sheet of the results."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What is the difference between a capture and a view?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "A capture is how the scene looks: lighting, materials, visibility, render settings. A view is where the camera is: a still or animated camera angle, stored on the camera itself, so one camera can hold many views. Any capture works with any view."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How is it different from View Layers or copying the scene?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "View Layers only control what renders. Scene copies duplicate data and drift apart as you edit. Keep it works on your one real scene: it stores only the settings that differ and switches between them in about a tenth of a second on a typical scene."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is it a render manager or a scene state manager?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Both. It saves and restores scene states, and it works as a render manager: a job batch renders every capture with every view in one render queue."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which Blender versions does it work with?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Blender 5.0 or newer. Tested on 5.0, 5.1, 5.2 and 5.3."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which operating systems?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Developed and tested on Windows. Keep it is pure Python, so it should run on macOS and Linux as well."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What doesn't it capture?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Geometry data, constraints, simulation caches, and animation (except camera view animation, and compositor keyframes on Blender 5.3). Drivers on rigs (bone, shape-key and vertex-group drivers) are skipped on purpose, so it can't damage a rig."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will it slow down a heavy scene?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. Capturing and restoring only happen when you press a button. On a 300-object scene a capture takes under a tenth of a second and a restore about the same. On a 1,800-object, 274 MB scene with 547 materials, a capture takes about a second and a restore about a second and a half."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which render engines does it work with?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Cycles, EEVEE and Workbench. V-Ray and Octane scenes already capture and render, with their own materials, lights and passes; full support is still being finished."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does it need anything else installed?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No."
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body data-root="" data-page="faq.html">
+
+<header class="banner">
+  <img class="banner-full" src="assets/media/banner.png" width="2000" height="315" alt="Keep it — One scene. Infinite moments. Scene management.">
+  <div class="banner-small" aria-hidden="true">
+    <img src="assets/media/banner-box.png" width="260" height="245" alt="">
+    <p class="tag">One scene. Infinite moments.</p>
+    <p class="cat">scene management</p>
+  </div>
+</header>
+
+<nav class="links" aria-label="Links">
+  <ul>
+    <li><a class="newbtn" href="1.1.0/whats-new.html">What’s new in 1.1.0</a></li>
+    <li><a href="https://discord.gg/suQTqe4xNM" target="_blank" rel="noopener">Discord</a></li>
+    <li><a href="https://superhivemarket.com/products/keep-it" target="_blank" rel="noopener">Superhive</a></li>
+    <li><a href="https://www.alalongstudio.com/en" target="_blank" rel="noopener">Website</a></li>
+    <li><a href="https://www.instagram.com/octaviaan11/" target="_blank" rel="noopener">Tips &amp; Tricks</a></li>
+    <li><a href="https://www.instagram.com/alalongstudio/" target="_blank" rel="noopener">Instagram</a></li>
+  </ul>
+</nav>
+
+<div class="frame">
+<aside class="side" id="side" aria-label="Contents"></aside>
+
+<main>
+  <header class="pagehead">
+    <span class="marker" aria-hidden="true"><i></i><b></b></span>
+    <h1>Frequently asked questions</h1>
+  </header>
+  <p class="oldver" id="oldver"></p>
+  <div id="search"></div>
+
+  <section id="about-keep-it" data-keywords="about, overview, who, problem, try, help, keep me">
+    <div class="sec"><h2>About Keep it</h2><span class="rule"></span></div>
+    <h3>What does Keep it do?</h3>
+    <p>Keep it saves the state of your Blender scene (lights, materials, visibility, world, render settings and more) as a capture you can restore with one click. On top of that, you can store multiple views on a single camera. Then you can see every combination on a contact sheet, edit any image on its own if needed, and batch render them all in one go.</p>
+    <h3>Who is it for?</h3>
+    <p>Product visualization and archviz artists, look-dev and lighting artists, and freelancers who show clients more than one setup of the same scene: day and night, colorways, material options, multiple cameras.</p>
+    <h3>What problem does it solve?</h3>
+    <p>No more "Save As" copies, duplicated scenes, or switching dozens of settings by hand for each variant. Every setup lives in one .blend file and comes back exactly as you saved it, ready to render.</p>
+    <h3>Can I try it before buying?</h3>
+    <p>Yes. <a href="try.html">Try it in your browser</a> on a real scene, with no install.</p>
+    <h3>Where do I get help or suggest a feature?</h3>
+    <p>Join the <a href="https://discord.gg/suQTqe4xNM" target="_blank" rel="noopener">Discord server</a>, or message ALALONG STUDIO through <a href="https://superhivemarket.com/products/keep-it" target="_blank" rel="noopener">Superhive</a>.</p>
+    <h3>What is the difference between Keep me and Keep it?</h3>
+    <p>Keep me is the lite version for non-commercial use: captures only, limited to 7 categories. Keep it is the full version, with views, batch rendering, the contact sheet and every category, for commercial work.</p>
+    <h3>Is it a backup or version-control tool?</h3>
+    <p>No. It saves setups and camera angles, not file history. Keep using your normal saves or version control.</p>
+    <h3>Can I use it in a studio pipeline?</h3>
+    <p>Yes. Keep it integrates with Prism Pipeline, so renders are saved as Prism versions (tested on Windows).</p>
+  </section>
+
+  <section id="using-keep-it" data-keywords="capture, view, restore, scope, colorways, contact sheet, batch render, render manager, scene states">
+    <div class="sec"><h2>Using Keep it</h2><span class="rule"></span></div>
+    <h3>Where are my captures stored?</h3>
+    <p>Captures, views and jobs are saved inside your .blend file, so they travel with it when you share or move the file.</p>
+    <h3>Does it change my geometry?</h3>
+    <p>No. Keep it never edits mesh, curve or geometry data. It only switches the settings it captured.</p>
+    <h3>Can I capture only part of the scene?</h3>
+    <p>Yes, in two ways. A capture can store only the categories you choose, such as lights only or materials only. And Scope limits it to selected objects, a list of objects or specific collections.</p>
+    <h3>Can I make colorways?</h3>
+    <p>Yes. Colorways let you render the same scene in several material colours from one job.</p>
+    <h3>Can I tweak one image without changing the others?</h3>
+    <p>Yes. From the contact sheet you can edit any single image on its own, without touching the saved capture or the other images.</p>
+    <h3>Can I batch render all my variants at once?</h3>
+    <p>Yes. A render job pairs captures with views and renders every combination, then builds a contact sheet of the results.</p>
+    <h3>What is the difference between a capture and a view?</h3>
+    <p>A capture is how the scene looks: lighting, materials, visibility, render settings. A view is where the camera is: a still or animated camera angle, stored on the camera itself, so one camera can hold many views. Any capture works with any view.</p>
+    <h3>How is it different from View Layers or copying the scene?</h3>
+    <p>View Layers only control what renders. Scene copies duplicate data and drift apart as you edit. Keep it works on your one real scene: it stores only the settings that differ and switches between them in about a tenth of a second on a typical scene.</p>
+    <h3>Is it a render manager or a scene state manager?</h3>
+    <p>Both. It saves and restores scene states, and it works as a render manager: a job batch renders every capture with every view in one render queue.</p>
+  </section>
+
+  <section id="compatibility-and-performance" data-keywords="blender version, windows, mac, linux, render engine, cycles, eevee, v-ray, octane, performance">
+    <div class="sec"><h2>Compatibility and performance</h2><span class="rule"></span></div>
+    <h3>Which Blender versions does it work with?</h3>
+    <p>Blender 5.0 or newer. Tested on 5.0, 5.1, 5.2 and 5.3.</p>
+    <h3>Which operating systems?</h3>
+    <p>Developed and tested on Windows. Keep it is pure Python, so it should run on macOS and Linux as well.</p>
+    <h3>What doesn&#x27;t it capture?</h3>
+    <p>Geometry data, constraints, simulation caches, and animation (except camera view animation, and compositor keyframes on Blender 5.3). Drivers on rigs (bone, shape-key and vertex-group drivers) are skipped on purpose, so it can't damage a rig.</p>
+    <h3>Will it slow down a heavy scene?</h3>
+    <p>No. Capturing and restoring only happen when you press a button. On a 300-object scene a capture takes under a tenth of a second and a restore about the same. On a 1,800-object, 274 MB scene with 547 materials, a capture takes about a second and a restore about a second and a half.</p>
+    <h3>Which render engines does it work with?</h3>
+    <p>Cycles, EEVEE and Workbench. V-Ray and Octane scenes already capture and render, with their own materials, lights and passes; full support is still being finished.</p>
+    <h3>Does it need anything else installed?</h3>
+    <p>No.</p>
+  </section>
+</main>
+</div>
+
+<footer>
+  <span>Keep it — scene management for Blender</span>
+  <a href="https://www.alalongstudio.com/en">Alalong Studio</a>
+</footer>
+
+<script src="assets/docs.js?v=10"></script>
+</body>
+</html>
