@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cinema 4D Takes and KeyShot Studios: how to do it in Blender</title>
+<meta name="description" content="Moving to Blender from Cinema 4D or KeyShot? What replaces Takes, Studios and Colorways, what Blender can do by itself, and where you need an add-on.">
+<!-- seo -->
+<link rel="canonical" href="https://octavianpuiu-as.github.io/Keep-it-Public/cinema-4d-takes-in-blender.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Keep it for Blender">
+<meta property="og:title" content="Cinema 4D Takes and KeyShot Studios: how to do it in Blender">
+<meta property="og:description" content="Moving to Blender from Cinema 4D or KeyShot? What replaces Takes, Studios and Colorways, what Blender can do by itself, and where you need an add-on.">
+<meta property="og:url" content="https://octavianpuiu-as.github.io/Keep-it-Public/cinema-4d-takes-in-blender.html">
+<meta property="og:image" content="https://octavianpuiu-as.github.io/Keep-it-Public/assets/media/guides/setups.jpg">
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1040">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cinema 4D Takes and KeyShot Studios: how to do it in Blender">
+<meta name="twitter:description" content="Moving to Blender from Cinema 4D or KeyShot? What replaces Takes, Studios and Colorways, what Blender can do by itself, and where you need an add-on.">
+<meta name="twitter:image" content="https://octavianpuiu-as.github.io/Keep-it-Public/assets/media/guides/setups.jpg">
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/docs.css?v=21">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Cinema 4D Takes and KeyShot Studios: how to do it in Blender",
+ "description": "Moving to Blender from Cinema 4D or KeyShot? What replaces Takes, Studios and Colorways, what Blender can do by itself, and where you need an add-on.",
+ "image": "https://octavianpuiu-as.github.io/Keep-it-Public/assets/media/guides/setups.jpg",
+ "url": "https://octavianpuiu-as.github.io/Keep-it-Public/cinema-4d-takes-in-blender.html",
+ "datePublished": "2026-12-25",
+ "dateModified": "2026-12-25",
+ "author": {
+  "@type": "Organization",
+  "name": "Alalong Studio",
+  "url": "https://www.alalongstudio.com/en"
+ },
+ "about": "Blender"
+}
+</script>
+</head>
+<body data-root="" data-page="cinema-4d-takes-in-blender.html">
+
+<header class="banner">
+  <img class="banner-full" src="assets/media/banner.png" width="2000" height="315" alt="Keep it — One scene. Infinite moments. Scene management.">
+  <div class="banner-small" aria-hidden="true">
+    <img src="assets/media/banner-box.png" width="260" height="245" alt="">
+    <p class="tag">One scene. Infinite moments.</p>
+    <p class="cat">scene management</p>
+  </div>
+</header>
+
+<nav class="links" aria-label="Links">
+  <ul>
+    <li><a class="newbtn" href="1.1.0/whats-new.html">What’s new in 1.1.0</a></li>
+    <li><a href="https://discord.gg/suQTqe4xNM" target="_blank" rel="noopener">Discord</a></li>
+    <li><a href="https://superhivemarket.com/products/keep-it" target="_blank" rel="noopener">Superhive</a></li>
+    <li><a href="https://www.alalongstudio.com/en" target="_blank" rel="noopener">Website</a></li>
+    <li><a href="https://www.instagram.com/octaviaan11/" target="_blank" rel="noopener">Tips &amp; Tricks</a></li>
+    <li><a href="https://www.instagram.com/alalongstudio/" target="_blank" rel="noopener">Instagram</a></li>
+  </ul>
+</nav>
+
+<div class="frame">
+<aside class="side" id="side" aria-label="Contents"></aside>
+
+<main>
+  <header class="pagehead">
+    <span class="marker" aria-hidden="true"><i></i><b></b></span>
+    <h1>Cinema 4D Takes and KeyShot Studios: how to do it in Blender</h1>
+  </header>
+  <p class="oldver" id="oldver"></p>
+  <div id="search"></div>
+  <p class="intro">If you come from Cinema 4D or KeyShot, you are used to keeping many versions of a scene in one file. Blender has no single tool for that. This page shows what comes closest.</p>
+
+  <section id="short" data-keywords="">
+    <div class="sec"><h2>The short answer</h2><span class="rule"></span></div>
+<p>Blender has <strong>scenes</strong> and <strong>view layers</strong>. They cover a part of what Takes do: other cameras, other render settings, collections on or off. They don't remember a light's strength, a material's color or where an object stood. For that you copy the file, keyframe one version per frame or use an add-on.</p>
+  </section>
+  <section id="table" data-keywords="">
+    <div class="sec"><h2>What replaces what</h2><span class="rule"></span></div>
+<div class="tbl"><table class="kv pick">
+      <tr><th>You know</th><td><strong>In Blender alone</strong></td><td><strong>With Keep it</strong></td></tr>
+      <tr><th>Take <br>(Cinema 4D)</th><td data-l="In Blender alone">A linked scene for another camera or other render settings. No overrides for lights or materials per version.</td><td data-l="With Keep it">A <strong>capture</strong>: the state of lights, materials, visibility, world and more, saved with a name</td></tr>
+      <tr><th>Camera per Take</th><td data-l="In Blender alone">Set it per scene, or use markers in the Timeline</td><td data-l="With Keep it">A <strong>view</strong>. Any view works with any capture.</td></tr>
+      <tr><th>Render all Takes</th><td data-l="In Blender alone">One scene after another by hand, or one version per frame in the Timeline</td><td data-l="With Keep it">A <strong>render job</strong>: every capture from every view</td></tr>
+      <tr><th>Studio <br>(KeyShot)</th><td data-l="In Blender alone">No match. A scene holds its own camera and world.</td><td data-l="With Keep it">One capture with one view</td></tr>
+      <tr><th>Colorway <br>(KeyShot)</th><td data-l="In Blender alone">Swap the materials by hand, or <a href="render-color-variations-blender.html">one material per frame</a></td><td data-l="With Keep it">A <strong>colorway</strong>: a named list of material swaps</td></tr>
+    </table></div>
+    <p class="small">Sources: the Cinema 4D manual on the <a href="https://help.maxon.net/c4d/en-us/Content/html/54507.html">Take Manager</a> and the KeyShot manual on the <a href="https://manual.keyshot.com/manual/configurator/">Configurator</a>.</p>
+  </section>
+  <section id="scenes" data-keywords="">
+    <div class="sec"><h2>What you can do with scenes</h2><span class="rule"></span></div>
+<ol class="steps">
+      <li>Click the small icon next to the scene name, top right, and choose <strong>Linked Copy</strong>. The new scene shows the same objects, not copies.</li>
+      <li>Give it another camera, another world or other render settings.</li>
+      <li>Each scene has its own output path, so set one for each.</li>
+    </ol>
+    <p>Because the objects are shared, moving a chair in one scene moves it in all of them. A <strong>Full Copy</strong> avoids that, but it doubles everything, and from then on you fix each mistake twice.</p>
+  </section>
+  <section id="layers" data-keywords="">
+    <div class="sec"><h2>What you can do with view layers</h2><span class="rule"></span></div>
+<p>A view layer can leave out whole collections and can put one material on everything, which is handy for clay renders. It can also have its own world. It is made for splitting one image into parts for compositing. All view layers use the scene's camera.</p>
+  </section>
+  <section id="keepit" data-keywords="">
+    <div class="sec"><h2>The closest thing to Takes: saved setups</h2><span class="rule"></span></div>
+<figure><img class="wide" src="assets/media/guides/setups.jpg" alt="One kitchen scene saved as six setups and seen from three cameras, which gives 18 renders" width="1600" height="1040" loading="lazy"><figcaption class="cap">One scene, six setups, three cameras.</figcaption></figure>
+    <p>We make Keep it, so read this part knowing that. The idea will feel familiar:</p>
+    <ol class="steps">
+      <li>Set the scene up and press <strong>Keep it</strong>. That is your first Take.</li>
+      <li>Change what you like and press it again.</li>
+      <li>Click a picture in the gallery to go back to that setup.</li>
+      <li>Save your camera angles as views, add a render job and render every combination.</li>
+    </ol>
+    <p><strong>Two differences to know about.</strong> A Take stores only what you override and follows the main Take for the rest. A capture stores the full state of the categories you choose, so a later change to the scene is not passed on to older captures by itself. And captures do not store changes to the mesh or animation, apart from camera moves saved as views. The full list is on the <a href="1.1.0/limitations.html">limitations page</a>.</p>
+    <p>You can <a href="try.html">try it in your browser</a> on a real scene, with nothing to install. Keep it is a paid add-on for Blender 5.0 and newer, on <a href="https://superhivemarket.com/products/keep-it">Superhive</a>.</p>
+  </section>
+  <p class="small"><a href="guides.html">All guides</a></p>
+</main>
+</div>
+
+<footer>
+  <span>Keep it — scene management for Blender</span>
+  <a href="https://www.alalongstudio.com/en">Alalong Studio</a>
+</footer>
+
+<script src="assets/docs.js?v=10"></script>
+</body>
+</html>

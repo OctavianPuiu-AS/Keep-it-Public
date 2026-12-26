@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to render multiple cameras in Blender at once · Keep it</title>
+<meta name="description" content="Three ways to render every camera in a Blender scene in one go: camera markers, linked scenes, or saved views. Tested in Blender 5.2 and 5.3.">
+<!-- seo -->
+<link rel="canonical" href="https://octavianpuiu-as.github.io/Keep-it-Public/render-multiple-cameras-blender.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Keep it for Blender">
+<meta property="og:title" content="How to render multiple cameras in Blender at once">
+<meta property="og:description" content="Three ways to render every camera in a Blender scene in one go: camera markers, linked scenes, or saved views. Tested in Blender 5.2 and 5.3.">
+<meta property="og:url" content="https://octavianpuiu-as.github.io/Keep-it-Public/render-multiple-cameras-blender.html">
+<meta property="og:image" content="https://octavianpuiu-as.github.io/Keep-it-Public/assets/media/guides/cameras_og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to render multiple cameras in Blender at once">
+<meta name="twitter:description" content="Three ways to render every camera in a Blender scene in one go: camera markers, linked scenes, or saved views. Tested in Blender 5.2 and 5.3.">
+<meta name="twitter:image" content="https://octavianpuiu-as.github.io/Keep-it-Public/assets/media/guides/cameras_og.jpg">
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/docs.css?v=21">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "How to render multiple cameras in Blender at once",
+ "description": "Three ways to render every camera in a Blender scene in one go: camera markers, linked scenes, or saved views. Tested in Blender 5.2 and 5.3.",
+ "image": "https://octavianpuiu-as.github.io/Keep-it-Public/assets/media/guides/cameras_og.jpg",
+ "url": "https://octavianpuiu-as.github.io/Keep-it-Public/render-multiple-cameras-blender.html",
+ "datePublished": "2026-12-25",
+ "dateModified": "2026-12-25",
+ "author": {
+  "@type": "Organization",
+  "name": "Alalong Studio",
+  "url": "https://www.alalongstudio.com/en"
+ },
+ "about": "Blender"
+}
+</script>
+</head>
+<body data-root="" data-page="render-multiple-cameras-blender.html">
+
+<header class="banner">
+  <img class="banner-full" src="assets/media/banner.png" width="2000" height="315" alt="Keep it — One scene. Infinite moments. Scene management.">
+  <div class="banner-small" aria-hidden="true">
+    <img src="assets/media/banner-box.png" width="260" height="245" alt="">
+    <p class="tag">One scene. Infinite moments.</p>
+    <p class="cat">scene management</p>
+  </div>
+</header>
+
+<nav class="links" aria-label="Links">
+  <ul>
+    <li><a class="newbtn" href="1.1.0/whats-new.html">What’s new in 1.1.0</a></li>
+    <li><a href="https://discord.gg/suQTqe4xNM" target="_blank" rel="noopener">Discord</a></li>
+    <li><a href="https://superhivemarket.com/products/keep-it" target="_blank" rel="noopener">Superhive</a></li>
+    <li><a href="https://www.alalongstudio.com/en" target="_blank" rel="noopener">Website</a></li>
+    <li><a href="https://www.instagram.com/octaviaan11/" target="_blank" rel="noopener">Tips &amp; Tricks</a></li>
+    <li><a href="https://www.instagram.com/alalongstudio/" target="_blank" rel="noopener">Instagram</a></li>
+  </ul>
+</nav>
+
+<div class="frame">
+<aside class="side" id="side" aria-label="Contents"></aside>
+
+<main>
+  <header class="pagehead">
+    <span class="marker" aria-hidden="true"><i></i><b></b></span>
+    <h1>How to render multiple cameras in Blender at once</h1>
+  </header>
+  <p class="oldver" id="oldver"></p>
+  <div id="search"></div>
+  <p class="intro">Blender renders one camera at a time: the active one. Here are three ways to get all of them in one go. The first two are free and built in.</p>
+
+  <section id="pictures" data-keywords="">
+    <div class="sec"><h2>What you get</h2><span class="rule"></span></div>
+<figure><img class="wide" src="assets/media/guides/cameras.jpg" alt="One kitchen scene in Blender rendered from three cameras" width="1600" height="294" loading="lazy"><figcaption class="cap">One scene, three cameras. You start it once and get three files.</figcaption></figure>
+  </section>
+  <section id="markers" data-keywords="">
+    <div class="sec"><h2>1. One frame per camera, with markers</h2><span class="rule"></span></div>
+<p>Each frame of a short animation looks through a different camera.</p>
+    <ol class="steps">
+      <li>Go to frame 1 in the Timeline. Select your first camera in the viewport.</li>
+      <li>Hold the mouse over the Timeline and press <kbd>Ctrl B</kbd>, or use <strong>Marker, Bind Camera to Markers</strong>. A marker with the camera's name appears.</li>
+      <li>Go to frame 2, select the second camera and do it again. One frame per camera.</li>
+      <li>Save your .blend. In <strong>Output</strong> properties, set the output path to <code>//renders/{camera_name}_</code>. Blender puts the name of the camera there, so you get Wide_0001 and Story_0002.</li>
+      <li>Set the frame range to the number of cameras and press <strong>Render Animation</strong>.</li>
+    </ol>
+    <p><strong>Good for</strong> still scenes with a few cameras. <strong>Less good for</strong> scenes that already have animation, because the frames are now taken. Every picture has the same resolution.</p>
+  </section>
+  <section id="scenes" data-keywords="">
+    <div class="sec"><h2>2. One linked scene per camera</h2><span class="rule"></span></div>
+<p>Use this when each picture needs its own size, for example a wide one for the website and a tall one for a story. The scenes share the same objects, so nothing is copied.</p>
+    <ol class="steps">
+      <li>At the top right, press the button next to the scene name and choose <strong>Linked Copy</strong>. Name the new scene after its picture, such as Story.</li>
+      <li>In <strong>Scene</strong> properties, pick the camera for this scene.</li>
+      <li>In <strong>Output</strong> properties, set its resolution, set the first and the last frame both to 1, and type <code>//renders/{scene_name}_</code> as the output path.</li>
+      <li>Press <kbd>Ctrl F12</kbd>. The picture is saved with the name of the scene. Do this once in each scene.</li>
+    </ol>
+    <p><strong>Good for</strong> a few pictures with different sizes or samples. <strong>Less good for</strong> many cameras, because you start each scene yourself. Move a chair in one scene and it moves in all of them. New objects show up everywhere only if you put them in a collection that the scenes share.</p>
+  </section>
+  <section id="keepit" data-keywords="">
+    <div class="sec"><h2>3. Saved views, with Keep it</h2><span class="rule"></span></div>
+<p>We make this add-on, so read this part knowing that.</p>
+    <p>With Keep it you don't need ten cameras. You save ten <a href="1.1.0/views-panel.html">views</a> on one camera, each with its own angle, lens, depth of field and resolution. A <a href="1.1.0/render-panel.html">render job</a> then renders all of them and names each file after its view.</p>
+    <p>It starts to pay off when the scene also changes: day and night, two materials, furniture in or out. You save each of those as a setup, and the job renders every setup from every view. Before you press render, a contact sheet shows each image, and you can leave out the ones you don't want.</p>
+    <p>You can <a href="try.html">try it in your browser</a> on a real scene, with nothing to install. Keep it is a paid add-on for Blender 5.0 and newer, on <a href="https://superhivemarket.com/products/keep-it">Superhive</a>.</p>
+  </section>
+  <section id="sizes" data-keywords="">
+    <div class="sec"><h2>A different resolution for each camera</h2><span class="rule"></span></div>
+<p>Blender keeps one resolution for the whole scene. With camera markers, every picture gets the same size. Linked scenes, way 2 on this page, get around that.</p>
+    <p>If you want every camera to carry its own size, the free extension <a href="https://extensions.blender.org/add-ons/per-camera-resolution/">Per-Camera Resolution</a> does that. In Keep it, each view remembers its own resolution.</p>
+    <p>Only the frame changes, not the camera. A tall picture shows less at the sides and more above and below, so look through the camera at that size before you render.</p>
+  </section>
+  <section id="which" data-keywords="">
+    <div class="sec"><h2>Which one should you use?</h2><span class="rule"></span></div>
+<div class="tbl"><table class="kv pick">
+      <tr><th>A few cameras, one picture size</th><td>Markers</td></tr>
+      <tr><th>Each camera has its own size</th><td>Linked scenes</td></tr>
+      <tr><th>Cameras and changing setups</th><td>Keep it, or another add-on that saves scene states</td></tr>
+      <tr><th>Many .blend files overnight</th><td>A render queue such as <a href="https://superhivemarket.com/products/b-renderon">B-Renderon</a>. Keep it works inside one file.</td></tr>
+    </table></div>
+  </section>
+  <section id="problems" data-keywords="">
+    <div class="sec"><h2>If something goes wrong</h2><span class="rule"></span></div>
+<div class="acc">
+      <details><summary>Every image comes from the same camera</summary><p>Look for old camera markers in the Timeline. They win over the camera you pick in Scene properties, also in a linked copy. Select them and delete them, or bind one marker for each camera.</p></details>
+      <details><summary>I can't find the files</summary><p>The two slashes at the start of the path mean "next to the .blend". If the file was never saved, there is no such place. Save it first.</p></details>
+    </div>
+  </section>
+  <p class="small"><a href="guides.html">All guides</a></p>
+</main>
+</div>
+
+<footer>
+  <span>Keep it — scene management for Blender</span>
+  <a href="https://www.alalongstudio.com/en">Alalong Studio</a>
+</footer>
+
+<script src="assets/docs.js?v=10"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to render color variations of a product in Blender</title>
+<meta name="description" content="Render one product or interior in many colors from one Blender file: one frame per color, one frame per material, or colorways. Tested in Blender 5.2 and 5.3.">
+<!-- seo -->
+<link rel="canonical" href="https://octavianpuiu-as.github.io/Keep-it-Public/render-color-variations-blender.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Keep it for Blender">
+<meta property="og:title" content="How to render color variations of a product in Blender">
+<meta property="og:description" content="Render one product or interior in many colors from one Blender file: one frame per color, one frame per material, or colorways. Tested in Blender 5.2 and 5.3.">
+<meta property="og:url" content="https://octavianpuiu-as.github.io/Keep-it-Public/render-color-variations-blender.html">
+<meta property="og:image" content="https://octavianpuiu-as.github.io/Keep-it-Public/assets/media/guides/colors_og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to render color variations of a product in Blender">
+<meta name="twitter:description" content="Render one product or interior in many colors from one Blender file: one frame per color, one frame per material, or colorways. Tested in Blender 5.2 and 5.3.">
+<meta name="twitter:image" content="https://octavianpuiu-as.github.io/Keep-it-Public/assets/media/guides/colors_og.jpg">
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/docs.css?v=21">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "How to render color variations of a product in Blender",
+ "description": "Render one product or interior in many colors from one Blender file: one frame per color, one frame per material, or colorways. Tested in Blender 5.2 and 5.3.",
+ "image": "https://octavianpuiu-as.github.io/Keep-it-Public/assets/media/guides/colors_og.jpg",
+ "url": "https://octavianpuiu-as.github.io/Keep-it-Public/render-color-variations-blender.html",
+ "datePublished": "2026-12-25",
+ "dateModified": "2026-12-25",
+ "author": {
+  "@type": "Organization",
+  "name": "Alalong Studio",
+  "url": "https://www.alalongstudio.com/en"
+ },
+ "about": "Blender"
+}
+</script>
+</head>
+<body data-root="" data-page="render-color-variations-blender.html">
+
+<header class="banner">
+  <img class="banner-full" src="assets/media/banner.png" width="2000" height="315" alt="Keep it — One scene. Infinite moments. Scene management.">
+  <div class="banner-small" aria-hidden="true">
+    <img src="assets/media/banner-box.png" width="260" height="245" alt="">
+    <p class="tag">One scene. Infinite moments.</p>
+    <p class="cat">scene management</p>
+  </div>
+</header>
+
+<nav class="links" aria-label="Links">
+  <ul>
+    <li><a class="newbtn" href="1.1.0/whats-new.html">What’s new in 1.1.0</a></li>
+    <li><a href="https://discord.gg/suQTqe4xNM" target="_blank" rel="noopener">Discord</a></li>
+    <li><a href="https://superhivemarket.com/products/keep-it" target="_blank" rel="noopener">Superhive</a></li>
+    <li><a href="https://www.alalongstudio.com/en" target="_blank" rel="noopener">Website</a></li>
+    <li><a href="https://www.instagram.com/octaviaan11/" target="_blank" rel="noopener">Tips &amp; Tricks</a></li>
+    <li><a href="https://www.instagram.com/alalongstudio/" target="_blank" rel="noopener">Instagram</a></li>
+  </ul>
+</nav>
+
+<div class="frame">
+<aside class="side" id="side" aria-label="Contents"></aside>
+
+<main>
+  <header class="pagehead">
+    <span class="marker" aria-hidden="true"><i></i><b></b></span>
+    <h1>How to render color variations of a product in Blender</h1>
+  </header>
+  <p class="oldver" id="oldver"></p>
+  <div id="search"></div>
+  <p class="intro">One product, five colors, the same camera and light. You don't need five files. Here are three ways to do it from one scene. The first two are free and built in.</p>
+
+  <section id="pictures" data-keywords="">
+    <div class="sec"><h2>What you get</h2><span class="rule"></span></div>
+<figure><img class="wide" src="assets/media/guides/colors.jpg" alt="The same dining room rendered in grey, blue, magenta and green terrazzo from one Blender file" width="1600" height="388" loading="lazy"><figcaption class="cap">One room, four colors. Only the materials change.</figcaption></figure>
+  </section>
+  <section id="frames" data-keywords="">
+    <div class="sec"><h2>1. One frame per color</h2><span class="rule"></span></div>
+<p>The simplest way, when only a color changes and nothing in the scene is animated.</p>
+    <ol class="steps">
+      <li>Go to frame 1. In the material, hold the mouse over <strong>Base Color</strong> and press <kbd>I</kbd> to add a keyframe.</li>
+      <li>Go to frame 2, change the color and press <kbd>I</kbd> again. One frame per color.</li>
+      <li>Set the frame range to the number of colors and press <strong>Render Animation</strong>.</li>
+    </ol>
+    <p>You render whole frames only, so the colors never mix. This works for any value you can keyframe, such as roughness or the strength of a light.</p>
+  </section>
+  <section id="materials" data-keywords="">
+    <div class="sec"><h2>2. One frame per material, with four nodes</h2><span class="rule"></span></div>
+<p>Use this when the variants are different materials, such as wood, fabric and metal. A small Geometry Nodes setup picks the material by frame number. Your mesh stays as it is.</p>
+    <ol class="steps">
+      <li>Select the object, open the <strong>Geometry Nodes</strong> workspace and press <strong>New</strong>.</li>
+      <li>Add a <strong>Set Material</strong> node and drop it on the line between the two nodes that are already there.</li>
+      <li>Add an <strong>Index Switch</strong> node, set its type to <strong>Material</strong> and connect its output to Material on the Set Material node. Pick your first material at 0 and the second at 1. Add an item for each one more.</li>
+      <li>Add a <strong>Scene Time</strong> node and connect <strong>Frame</strong> to <strong>Index</strong>. Drag through the Timeline and the material changes.</li>
+      <li>The count starts at 0. For three materials, set the frame range to 0 and 2, then press <strong>Render Animation</strong>.</li>
+    </ol>
+    <p>This paints the whole object. To change only one of its materials, add a <strong>Material Selection</strong> node, pick the material you want to replace, and connect it to <strong>Selection</strong>. If your product has several objects, each one needs the nodes, with its own list in the same order. To go back to normal, turn the modifier off.</p>
+  </section>
+  <section id="keepit" data-keywords="">
+    <div class="sec"><h2>3. Colorways, with Keep it</h2><span class="rule"></span></div>
+<p>We make this add-on, so read this part knowing that.</p>
+    <p>In Keep it a <a href="1.1.0/core-concepts.html">colorway</a> is a named list: on this object, in this slot, use this material. One colorway can change ten parts at once. A render job goes through all your colorways, from all your camera views, and puts the original materials back afterwards.</p>
+    <p>If more than the color changes, for example a warm light for the wood version and a cool one for the metal, save each as its own setup instead.</p>
+    <p>You can <a href="try.html">try it in your browser</a> on a real scene, with nothing to install. Keep it is a paid add-on for Blender 5.0 and newer, on <a href="https://superhivemarket.com/products/keep-it">Superhive</a>.</p>
+  </section>
+  <section id="tips" data-keywords="">
+    <div class="sec"><h2>Three things that make variants look right</h2><span class="rule"></span></div>
+<div class="acc" >
+      <details open><summary>Keep the light and the camera the same</summary><p>People compare variants side by side. If anything else moves, they compare that instead of the color.</p></details>
+      <details open><summary>Check dark and light colors separately</summary><p>A light that is right for a white chair often loses the edges of a black one. Look at the darkest and the lightest variant before you render them all.</p></details>
+      <details open><summary>Match colors to a reference under Standard</summary><p>AgX and Filmic change how strong colors look. If a client gave you an exact color, set <strong>Color Management, View Transform</strong> to Standard while you check it, then decide which look you want for the final.</p></details>
+    </div>
+  </section>
+  <section id="which" data-keywords="">
+    <div class="sec"><h2>Which one should you use?</h2><span class="rule"></span></div>
+<div class="tbl"><table class="kv pick">
+      <tr><th>Only a color or a value changes</th><td>One frame per color</td></tr>
+      <tr><th>One part, several materials</th><td>One frame per material</td></tr>
+      <tr><th>Several parts, or several cameras too</th><td>Colorways</td></tr>
+    </table></div>
+    <p>More than one camera? See <a href="render-multiple-cameras-blender.html">how to render multiple cameras at once</a>.</p>
+  </section>
+  <p class="small"><a href="guides.html">All guides</a></p>
+</main>
+</div>
+
+<footer>
+  <span>Keep it — scene management for Blender</span>
+  <a href="https://www.alalongstudio.com/en">Alalong Studio</a>
+</footer>
+
+<script src="assets/docs.js?v=10"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DLSS in Blender 5.3: setup, and a test against OptiX</title>
+<meta name="description" content="How to turn on DLSS in the Blender 5.3 viewport, what you need, and a side-by-side test with OptiX and OpenImageDenoise in a real interior scene.">
+<!-- seo -->
+<link rel="canonical" href="https://octavianpuiu-as.github.io/Keep-it-Public/dlss-blender-5-3-viewport.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Keep it for Blender">
+<meta property="og:title" content="DLSS in Blender 5.3: setup, and a test against OptiX">
+<meta property="og:description" content="How to turn on DLSS in the Blender 5.3 viewport, what you need, and a side-by-side test with OptiX and OpenImageDenoise in a real interior scene.">
+<meta property="og:url" content="https://octavianpuiu-as.github.io/Keep-it-Public/dlss-blender-5-3-viewport.html">
+<meta property="og:image" content="https://octavianpuiu-as.github.io/Keep-it-Public/assets/media/guides/dlss_og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DLSS in Blender 5.3: setup, and a test against OptiX">
+<meta name="twitter:description" content="How to turn on DLSS in the Blender 5.3 viewport, what you need, and a side-by-side test with OptiX and OpenImageDenoise in a real interior scene.">
+<meta name="twitter:image" content="https://octavianpuiu-as.github.io/Keep-it-Public/assets/media/guides/dlss_og.jpg">
+<!-- /seo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="assets/docs.css?v=21">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "DLSS in Blender 5.3: setup, and a test against OptiX",
+ "description": "How to turn on DLSS in the Blender 5.3 viewport, what you need, and a side-by-side test with OptiX and OpenImageDenoise in a real interior scene.",
+ "image": "https://octavianpuiu-as.github.io/Keep-it-Public/assets/media/guides/dlss_og.jpg",
+ "url": "https://octavianpuiu-as.github.io/Keep-it-Public/dlss-blender-5-3-viewport.html",
+ "datePublished": "2026-12-25",
+ "dateModified": "2026-12-25",
+ "author": {
+  "@type": "Organization",
+  "name": "Alalong Studio",
+  "url": "https://www.alalongstudio.com/en"
+ },
+ "about": "Blender"
+}
+</script>
+</head>
+<body data-root="" data-page="dlss-blender-5-3-viewport.html">
+
+<header class="banner">
+  <img class="banner-full" src="assets/media/banner.png" width="2000" height="315" alt="Keep it — One scene. Infinite moments. Scene management.">
+  <div class="banner-small" aria-hidden="true">
+    <img src="assets/media/banner-box.png" width="260" height="245" alt="">
+    <p class="tag">One scene. Infinite moments.</p>
+    <p class="cat">scene management</p>
+  </div>
+</header>
+
+<nav class="links" aria-label="Links">
+  <ul>
+    <li><a class="newbtn" href="1.1.0/whats-new.html">What’s new in 1.1.0</a></li>
+    <li><a href="https://discord.gg/suQTqe4xNM" target="_blank" rel="noopener">Discord</a></li>
+    <li><a href="https://superhivemarket.com/products/keep-it" target="_blank" rel="noopener">Superhive</a></li>
+    <li><a href="https://www.alalongstudio.com/en" target="_blank" rel="noopener">Website</a></li>
+    <li><a href="https://www.instagram.com/octaviaan11/" target="_blank" rel="noopener">Tips &amp; Tricks</a></li>
+    <li><a href="https://www.instagram.com/alalongstudio/" target="_blank" rel="noopener">Instagram</a></li>
+  </ul>
+</nav>
+
+<div class="frame">
+<aside class="side" id="side" aria-label="Contents"></aside>
+
+<main>
+  <header class="pagehead">
+    <span class="marker" aria-hidden="true"><i></i><b></b></span>
+    <h1>DLSS in Blender 5.3: setup, and a test against OptiX</h1>
+  </header>
+  <p class="oldver" id="oldver"></p>
+  <div id="search"></div>
+  <p class="intro">Blender 5.3 has a new viewport denoiser, NVIDIA DLSS. We tried it on a dark dining room next to the two older ones. Right after you move the camera it gives the calmest picture. Two seconds later OptiX is closer to the final look.</p>
+
+  <section id="short" data-keywords="">
+    <div class="sec"><h2>The short answer</h2><span class="rule"></span></div>
+<p>Turn it on if you light and texture in the rendered viewport and have an RTX card. In our test the room looked clean almost at once after a camera move, and fine lines stayed straight. Glass took longer than with the other two. <strong>Your final render does not change:</strong> DLSS is only for the viewport.</p>
+  </section>
+  <section id="on" data-keywords="">
+    <div class="sec"><h2>How to turn it on</h2><span class="rule"></span></div>
+<ol class="steps">
+      <li>Update the NVIDIA driver. Blender asks for version <strong>620 or newer</strong>.</li>
+      <li>In Preferences, System, Cycles Render Devices, check that your card is ticked.</li>
+      <li>Use Cycles with GPU Compute. Then open <strong>Render properties, Sampling, Viewport, Denoise</strong> and tick it.</li>
+      <li>Set <strong>Denoiser</strong> to <strong>DLSS</strong>.</li>
+    </ol>
+    <p>A new setting appears, <strong>Upscale Mode</strong>. It starts on Balanced, which renders fewer pixels and scales them up. Set it to <strong>None</strong> to turn the scaling off. In our test that came a little closer to the finished picture. The first time you switch to DLSS the viewport can stay empty for a moment.</p>
+  </section>
+  <section id="move" data-keywords="">
+    <div class="sec"><h2>Right after you move the camera</h2><span class="rule"></span></div>
+<figure><a href="assets/media/guides/room_move.jpg" target="_blank" title="Open the picture full size"><img class="wide" src="assets/media/guides/room_move.jpg" alt="The same dining room in the Blender viewport 0.3 seconds after a camera move, with OptiX on the left and DLSS on the right" width="2020" height="909" loading="lazy"></a><figcaption class="cap">0.3 seconds after a camera move. OptiX on the left, DLSS on the right. Click the picture to see it full size.</figcaption></figure>
+    <p>With OptiX the lamps and the curtains are still blotchy. With DLSS they are smooth. Look at the glasses on the table for the opposite: with DLSS they are full of small specks at first.</p>
+    <p>After two seconds it turns around. OptiX has cleaned itself up and was the closest of the three to the finished picture.</p>
+  </section>
+  <section id="wall" data-keywords="">
+    <div class="sec"><h2>Fine lines, up close</h2><span class="rule"></span></div>
+<figure><a href="assets/media/guides/wall_move.jpg" target="_blank" title="Open the picture full size"><img class="wide" src="assets/media/guides/wall_move.jpg" alt="The ribbed wood wall behind the lamp with OptiX, OpenImageDenoise and DLSS 0.3 seconds after a camera move, and the finished wall" width="1216" height="736" loading="lazy"></a><figcaption class="cap">The same moment, not enlarged. The last one had about 20 seconds, so this is how the wall should look. Click for full size.</figcaption></figure>
+    <p>The wall has thin grooves. OptiX breaks them up, OpenImageDenoise makes them wavy, and DLSS draws them straight. DLSS makes them a bit too dark, so don't judge the depth of a relief by it.</p>
+    <p>In a small viewport the difference is bigger. At about 800 pixels wide and 4 samples, OptiX and OpenImageDenoise lost the grooves completely, and the wall looked like a flat board. DLSS still showed them.</p>
+  </section>
+  <section id="glass" data-keywords="">
+    <div class="sec"><h2>Behind glass</h2><span class="rule"></span></div>
+<p>In a second scene, a concrete house with a glass front, OptiX and OpenImageDenoise were clean behind the glass from the start. DLSS on Balanced was still full of grain there after one second. After three seconds the grain was gone. On None there was much less of it.</p>
+  </section>
+  <section id="use" data-keywords="">
+    <div class="sec"><h2>What this means for your work</h2><span class="rule"></span></div>
+<ul class="plain">
+      <li>You move around a lot, or you place lights: try DLSS first.</li>
+      <li>You stop and look at one picture: OptiX is just as good after a moment, or better.</li>
+      <li>A lot of glass in view: set Upscale Mode to None, or stay with OptiX or OpenImageDenoise.</li>
+      <li>Judging a fine pattern or a relief: wait for more samples, with any denoiser.</li>
+      <li>If a surface looks suspiciously smooth, make the viewport larger or turn the denoiser off for a second before you change the material.</li>
+      <li>For final renders you still choose between OptiX and OpenImageDenoise.</li>
+    </ul>
+  </section>
+  <section id="missing" data-keywords="">
+    <div class="sec"><h2>If DLSS does not work</h2><span class="rule"></span></div>
+<div class="acc">
+      <details><summary>It is not in the list</summary><p>Check that you run Blender 5.3 or newer. Then check Preferences, System. Blender only lists DLSS when it finds an NVIDIA card.</p></details>
+      <details><summary>Blender says it requires compute capability 7.5</summary><p>That is the full message: compute capability 7.5 and driver 620 or newer. Update the driver first. If the message stays, the card does not support it.</p></details>
+      <details><summary>It is on, but nothing changes in my render</summary><p>That is how it works. The final render has its own Denoise setting under Sampling, Render.</p></details>
+    </div>
+  </section>
+  <section id="how" data-keywords="">
+    <div class="sec"><h2>How we tested</h2><span class="rule"></span></div>
+<p>Blender 5.3.1, GeForce RTX 5090, driver 621.01. The pictures are screenshots of a viewport of 2480 by 1275 pixels with the default 1,024 samples, taken 0.3 and 2 seconds after the camera jumped to a new angle. OptiX and DLSS ran twice with the same result. DLSS was on Balanced. OptiX and OpenImageDenoise had Albedo and Normal as passes. The small viewport and the glass scene were separate tests. It is one fast card, so take it as a first look. On a slower card everything takes longer.</p>
+    <p class="small">The dining room is one we use to test <a href="index.html">Keep it</a>, our add-on that saves the setups of a Blender scene.</p>
+  </section>
+  <p class="small"><a href="guides.html">All guides</a></p>
+</main>
+</div>
+
+<footer>
+  <span>Keep it — scene management for Blender</span>
+  <a href="https://www.alalongstudio.com/en">Alalong Studio</a>
+</footer>
+
+<script src="assets/docs.js?v=10"></script>
+</body>
+</html>

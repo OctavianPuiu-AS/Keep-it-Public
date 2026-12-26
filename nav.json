@@ -11,6 +11,10 @@
     {
       "file": "faq.html",
       "title": "FAQ"
+    },
+    {
+      "file": "guides.html",
+      "title": "Guides"
     }
   ]
 }
